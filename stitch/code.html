@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elite Fuel | Athlete Nutrition Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col h-screen sticky top-0 bg-background-light dark:bg-background-dark z-20">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary p-2 rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">nutrition</span>
+</div>
+<h1 class="text-xl font-black tracking-tight uppercase">Elite Fuel</h1>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/10 text-primary font-semibold" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+                Meal History
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">target</span>
+                Goals
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+                Profile
+            </a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2 rounded-xl bg-slate-100 dark:bg-slate-800/50">
+<div class="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden border border-primary/30">
+<img alt="Athlete Profile" class="h-full w-full object-cover" data-alt="Close up of a professional athlete face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCskGxY244PzBlOT1NqObQh1Jbu48819re6TrYN7-b_FTJf-vYaOEDw-7yLEKacXl3j1M8ezhGMMyXpstovpTn2NbYdhWZRLz8kiHAhM_T65aAMuQ59A3nIFpsGU1-F1OMU1Fldm_OAVEDrsQ02N1PW9Py8mo6RjI5D0C-mFX7PA0txgGuH-woSRNX_Dw758gYgZVt-45Nb_zWOhXXJ15NRF5rsW7GkWF_fZCpnzgUNCLJ7dVseCzRM7zhzq1DafkAlrhKoi_zlrZAV"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-400">Pro Athlete</span>
+<span class="text-sm font-semibold">Alex Rivera</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+<!-- Header -->
+<header class="h-20 border-b border-slate-200 dark:border-slate-800 px-8 flex items-center justify-between sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
+<div>
+<h2 class="text-lg font-bold">Athlete Dashboard</h2>
+<p class="text-xs text-slate-500 dark:text-slate-400">Welcome back, Alex. Your recovery score is 94%.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg border border-primary/30 bg-primary/5 text-primary text-sm font-bold hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-sm">sync</span>
+                    Sync Wearable
+                </button>
+<div class="h-10 w-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center cursor-pointer relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full border-2 border-background-dark"></span>
+</div>
+<div class="h-10 w-10 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- Top Summary Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest">Remaining Calories</p>
+<h3 class="text-3xl font-black mt-1">1,420 <span class="text-sm font-normal text-slate-400">kcal</span></h3>
+</div>
+<div class="mt-4 w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[58%]" data-alt="Progress bar showing calories consumed"></div>
+</div>
+<p class="mt-2 text-[10px] text-slate-500">58% of daily 3,400 kcal target reached</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest">Hydration Level</p>
+<h3 class="text-3xl font-black mt-1">2.4 <span class="text-sm font-normal text-slate-400">Liters</span></h3>
+</div>
+<div class="flex gap-1 mt-4">
+<div class="h-8 w-full bg-primary rounded-sm opacity-100"></div>
+<div class="h-8 w-full bg-primary rounded-sm opacity-100"></div>
+<div class="h-8 w-full bg-primary rounded-sm opacity-80"></div>
+<div class="h-8 w-full bg-primary rounded-sm opacity-40"></div>
+<div class="h-8 w-full bg-slate-100 dark:bg-slate-800 rounded-sm"></div>
+<div class="h-8 w-full bg-slate-100 dark:bg-slate-800 rounded-sm"></div>
+</div>
+<p class="mt-2 text-[10px] text-slate-500">Target: 4.5L (Intense Training Day)</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="z-10">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest">Weekly Performance</p>
+<h3 class="text-3xl font-black mt-1">+12%</h3>
+</div>
+<div class="mt-4 h-12 flex items-end gap-1">
+<div class="w-full bg-primary/20 h-[40%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[60%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[45%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[80%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[70%] rounded-t-sm"></div>
+<div class="w-full bg-primary/60 h-[90%] rounded-t-sm"></div>
+<div class="w-full bg-primary h-[100%] rounded-t-sm"></div>
+</div>
+<p class="mt-2 text-[10px] text-slate-500">Macro consistency improved since last week</p>
+</div>
+</section>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left: Upload Section -->
+<div class="lg:col-span-8 space-y-8">
+<div class="bg-white dark:bg-slate-900 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-3xl p-12 flex flex-col items-center justify-center transition-all hover:border-primary/50 group bg-gradient-to-br from-transparent to-primary/5">
+<div class="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-5xl">add_a_photo</span>
+</div>
+<h3 class="text-2xl font-bold mb-2">Upload Meal Photo</h3>
+<p class="text-slate-500 dark:text-slate-400 text-center max-w-md mb-8">
+                            Drag and drop your meal photo here or use your camera. Our AI will instantly calculate weights, ingredients, and nutritional data.
+                        </p>
+<div class="flex gap-4">
+<button class="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-8 rounded-xl flex items-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">upload_file</span>
+                                Choose File
+                            </button>
+<button class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold py-3 px-8 rounded-xl transition-all">
+                                Open Camera
+                            </button>
+</div>
+<div class="mt-12 flex items-center gap-6 opacity-40 grayscale">
+<span class="text-xs font-bold uppercase tracking-widest">Supported AI Models:</span>
+<span class="material-symbols-outlined">lens_blur</span>
+<span class="material-symbols-outlined">model_training</span>
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+</div>
+<!-- Recent Scans -->
+<div>
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-bold text-lg">Recent Scans</h4>
+<button class="text-primary text-sm font-bold">View History</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex gap-4 items-center">
+<div class="h-16 w-16 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden flex-shrink-0">
+<img alt="Salad" class="h-full w-full object-cover" data-alt="High protein chicken salad bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM7i2CCjKxi1rDNEsuuDDNI4DUo9sdQ0Kti3gQ84ObilyXqhZlmOdmC93JqryBnFJS3O9vu_MvBpKfJ6mGaazTQpnQUNbJ920B3nmuIU6qYFYeeOhIiibI5-MiIXzJTgsAtLkaVn0t6TnLil1XDpXiTSKZ-gAt2GFjYXQHfN6hrCzH-3Y9dMYKqq0b6RJ0_rHK8Kc40dnPHbsFJ9yKNP1mb8tmNtjqTFpPmGhrWVMskEOKr1jd4_es3s071jCHA1ZvXo2GKQhHMb5S"/>
+</div>
+<div class="min-w-0">
+<p class="font-bold truncate text-sm">Protein Salad Bowl</p>
+<p class="text-xs text-primary font-bold">420 kcal</p>
+<p class="text-[10px] text-slate-500">2 hours ago</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex gap-4 items-center">
+<div class="h-16 w-16 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden flex-shrink-0">
+<img alt="Hummus" class="h-full w-full object-cover" data-alt="Mediterranean vegetable hummus plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqjW3AMWrpRreppRR3kh27bDsBMgMnHJWfPnA5f3ftJDpcTdcjQU2oojFx6jDhcsyVAOKJJQGHrc5iQvio5O1aQIUXA6YKJAa2gukufyAMT69Z9JHSzRj8KXSQ8sVBLS4SYUOTiucDQekAZ1C3Xk0W-dtqmZen-MYhs0OmCj-r7ZXNdUluK8NfBsQ644WYxof5kmkJKRFt1cMbchjHeQNcbKQmgVV4e7efdGeYKbrIX5A0REfHI3pammMN3IIDKm1tQiKYkmppwTT0"/>
+</div>
+<div class="min-w-0">
+<p class="font-bold truncate text-sm">Post-Workout Plate</p>
+<p class="text-xs text-primary font-bold">850 kcal</p>
+<p class="text-[10px] text-slate-500">6 hours ago</p>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex gap-4 items-center">
+<div class="h-16 w-16 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden flex-shrink-0">
+<img alt="Smoothie" class="h-full w-full object-cover" data-alt="Berry protein smoothie glass" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNe8ZjrOlQ2LEW94ppJZya0GmET6VcjkO6zPky8yNCjXx93OWc63WGeY8w1c4WZABfKE4PkL3Yxt0mCc1ZRqHlEbEQjlBD2wd8uajaU1SIAEYsFfUbFDSk6EDYlaLinapy9oXzXU8_CgS7X7a0fmg-JZ5tDpt04JgYAKVqMN41rNsDncpJKudq0Sjjlc8o2O1ggADf-qk5dx_kSWrQLTmgms39oZDWskPGkCroZyE6K4dh4L36fSZSjuD4kCzO-NiSKfKPTTwJqXYF"/>
+</div>
+<div class="min-w-0">
+<p class="font-bold truncate text-sm">Recovery Shake</p>
+<p class="text-xs text-primary font-bold">210 kcal</p>
+<p class="text-[10px] text-slate-500">Yesterday</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Analysis Panel -->
+<div class="lg:col-span-4 space-y-6">
+<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-xl">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-black text-xl tracking-tight uppercase">Live Analysis</h3>
+<div class="flex items-center gap-1 text-[10px] font-bold text-green-500 bg-green-500/10 px-2 py-1 rounded-full">
+<span class="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                                READY
+                            </div>
+</div>
+<!-- Radial Progress Indicators -->
+<div class="flex flex-col gap-8">
+<!-- Calories Ring -->
+<div class="flex items-center gap-6">
+<div class="relative flex items-center justify-center">
+<svg class="w-20 h-20">
+<circle class="text-slate-100 dark:text-slate-800" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="60" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-xs font-black">70%</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Daily Calories</p>
+<p class="text-xl font-black">2,380 / 3,400</p>
+<p class="text-[10px] text-slate-500">1,020 kcal remaining</p>
+</div>
+</div>
+<!-- Protein Ring -->
+<div class="flex items-center gap-6">
+<div class="relative flex items-center justify-center">
+<svg class="w-20 h-20">
+<circle class="text-slate-100 dark:text-slate-800" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="20" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-xs font-black">90%</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Protein Goal</p>
+<p class="text-xl font-black">198g / 220g</p>
+<p class="text-[10px] text-green-500">Optimal intake achieved</p>
+</div>
+</div>
+<!-- Fats Ring -->
+<div class="flex items-center gap-6">
+<div class="relative flex items-center justify-center">
+<svg class="w-20 h-20">
+<circle class="text-slate-100 dark:text-slate-800" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-dasharray="201.06" stroke-dashoffset="120" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-xs font-black">40%</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Healthy Fats</p>
+<p class="text-xl font-black">34g / 85g</p>
+<p class="text-[10px] text-slate-500">Increase omega-3 rich foods</p>
+</div>
+</div>
+</div>
+<div class="mt-10 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+<h5 class="text-sm font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">info</span>
+                                Athlete AI Recommendation
+                            </h5>
+<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                Based on today's <span class="text-primary font-bold">Endurance session</span>, we recommend adding 40g of complex carbohydrates to your next meal to optimize glycogen recovery.
+                            </p>
+</div>
+<button class="w-full mt-6 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black rounded-2xl uppercase tracking-widest text-xs hover:scale-[1.02] transition-transform">
+                            Full Macro Breakdown
+                        </button>
+</div>
+<!-- Wearable Data Integration -->
+<div class="bg-primary/10 rounded-3xl p-6 border border-primary/20">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">watch</span>
+<h4 class="font-bold text-sm uppercase tracking-widest text-primary">Biometric Sync</h4>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-sm text-slate-400">Heart Rate Variability</span>
+<span class="font-bold">62 ms</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-slate-400">Sleep Quality</span>
+<span class="font-bold text-green-500">88%</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-slate-400">VO2 Max Est.</span>
+<span class="font-bold">54 ml/kg/min</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
